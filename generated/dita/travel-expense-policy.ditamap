@@ -2,8 +2,8 @@
 <!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
 <map>
   <title>Travel Expense Policy</title>
-  <topicref href="sec-purpose.dita" />
-  <topicref href="sec-submission.dita" />
-  <topicref href="sec-airfare.dita" />
-  <topicref href="sec-lodging.dita" />
+  <topicref href="travel-expense-policy-sec-purpose.dita" />
+  <topicref href="travel-expense-policy-sec-submission.dita" />
+  <topicref href="travel-expense-policy-sec-airfare.dita" />
+  <topicref href="travel-expense-policy-sec-lodging.dita" />
 </map>

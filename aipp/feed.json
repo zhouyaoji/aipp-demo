@@ -1,5 +1,5 @@
 {
-  "feed_id": "urn:org:demo-co:aipp:feed:employee-policies",
+  "feed_id": "urn:org:demo-co:aipp:feed:knowledge",
   "publisher_id": "urn:org:demo-co",
   "events": [
     {
@@ -27,6 +27,32 @@
       "version": "2026-05-20T17:15:00Z",
       "occurred_at": "2026-05-22T09:31:00Z",
       "rendering_id": "dita-travel-expense-policy"
+    },
+    {
+      "sequence": 2001,
+      "event_id": "evt-2001",
+      "event_type": "object.created",
+      "object_id": "urn:org:demo-co:product:telemetryhub-collector",
+      "version": "2026-05-28T16:40:00Z",
+      "occurred_at": "2026-05-28T16:40:00Z"
+    },
+    {
+      "sequence": 2002,
+      "event_id": "evt-2002",
+      "event_type": "object.approved",
+      "object_id": "urn:org:demo-co:product:telemetryhub-collector",
+      "version": "2026-05-28T16:40:00Z",
+      "occurred_at": "2026-05-29T10:15:00Z",
+      "approved_by": "urn:org:demo-co:group:product-docs-support-review"
+    },
+    {
+      "sequence": 2003,
+      "event_id": "evt-2003",
+      "event_type": "rendering.generated",
+      "object_id": "urn:org:demo-co:product:telemetryhub-collector",
+      "version": "2026-05-28T16:40:00Z",
+      "occurred_at": "2026-05-29T10:16:00Z",
+      "rendering_id": "dita-telemetryhub-collector"
     }
   ]
 }

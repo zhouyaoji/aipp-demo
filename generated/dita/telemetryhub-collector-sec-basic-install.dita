@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="telemetryhub-collector-sec-basic-install">
+  <title>Basic Installation</title>
+  <body>
+    <note type="note">For Kubernetes, install TelemetryHub Collector with the Helm chart named telemetryhub-collector.</note>
+    <note type="note">For Linux hosts, install the Collector package and configure the service with /etc/telemetryhub/collector.yaml.</note>
+    <note type="important">Every Collector deployment MUST define an api_key_secret and ingest_endpoint before telemetry export is enabled.</note>
+  </body>
+</topic>

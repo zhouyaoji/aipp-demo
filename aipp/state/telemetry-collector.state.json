@@ -1,0 +1,10 @@
+{
+  "object_id": "urn:org:demo-co:product:telemetryhub-collector",
+  "version": "2026-05-28T16:40:00Z",
+  "current_state": "approved",
+  "state_sequence": 2002,
+  "updated_at": "2026-05-29T10:15:00Z",
+  "effective": {
+    "from": "2026-06-01T00:00:00Z"
+  }
+}

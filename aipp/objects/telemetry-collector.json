@@ -1,0 +1,658 @@
+{
+  "object_id": "urn:org:demo-co:product:telemetryhub-collector",
+  "version": "2026-05-28T16:40:00Z",
+  "type": "product.knowledge",
+  "title": "TelemetryHub Collector Knowledge Source",
+  "publisher": {
+    "publisher_id": "urn:org:demo-co",
+    "name": "DemoCo"
+  },
+  "profile": "https://example.local/aipp/profiles/product-knowledge-v1",
+  "approval": {
+    "state_at_publication": "approved",
+    "approved_at": "2026-05-29T10:15:00Z",
+    "approved_by": "urn:org:demo-co:group:product-docs-support-review"
+  },
+  "provenance": {
+    "created_at": "2026-05-18T09:00:00Z",
+    "created_by": "urn:org:demo-co:user:docs-architect-4",
+    "source_system": "demo-product-knowledge-authoring-system"
+  },
+  "effective": {
+    "from": "2026-06-01T00:00:00Z"
+  },
+  "taxonomy": {
+    "domain": "product-documentation",
+    "product": "TelemetryHub Collector",
+    "topics": [
+      "customer-support",
+      "configuration",
+      "troubleshooting",
+      "kubernetes",
+      "proxy",
+      "tls",
+      "air-gapped-install",
+      "reference"
+    ],
+    "audiences": [
+      "customer",
+      "support-engineer",
+      "solutions-engineer",
+      "ai-agent",
+      "documentation-team"
+    ]
+  },
+  "content": {
+    "sections": [
+      {
+        "section_id": "sec-product-overview",
+        "title": "What the Collector Does",
+        "human_render": true,
+        "statement_ids": [
+          "stmt-concept-001",
+          "stmt-concept-002"
+        ]
+      },
+      {
+        "section_id": "sec-basic-install",
+        "title": "Basic Installation",
+        "human_render": true,
+        "statement_ids": [
+          "stmt-install-001",
+          "stmt-install-002",
+          "stmt-config-001"
+        ]
+      },
+      {
+        "section_id": "sec-common-configuration",
+        "title": "Common Configuration",
+        "human_render": true,
+        "statement_ids": [
+          "stmt-config-002",
+          "stmt-config-003",
+          "stmt-config-004"
+        ]
+      },
+      {
+        "section_id": "sec-troubleshooting-deep-cases",
+        "title": "Troubleshooting and Support Cases",
+        "human_render": false,
+        "statement_ids": [
+          "stmt-support-001",
+          "stmt-support-002",
+          "stmt-support-003",
+          "stmt-trouble-001",
+          "stmt-trouble-002",
+          "stmt-trouble-003"
+        ]
+      },
+      {
+        "section_id": "sec-environment-specifics",
+        "title": "Environment-Specific Guidance",
+        "human_render": false,
+        "statement_ids": [
+          "stmt-env-001",
+          "stmt-env-002",
+          "stmt-env-003",
+          "stmt-env-004"
+        ]
+      },
+      {
+        "section_id": "sec-reference-details",
+        "title": "Detailed Reference",
+        "human_render": false,
+        "statement_ids": [
+          "stmt-ref-001",
+          "stmt-ref-002",
+          "stmt-ref-003",
+          "stmt-ref-004"
+        ]
+      }
+    ],
+    "statements": [
+      {
+        "statement_id": "stmt-concept-001",
+        "kind": "concept",
+        "text": "TelemetryHub Collector receives OpenTelemetry traces, metrics, and logs, enriches them with deployment metadata, and exports them to the TelemetryHub ingest API.",
+        "audience": [
+          "customer"
+        ],
+        "citations": [
+          "cite-collector-architecture"
+        ]
+      },
+      {
+        "statement_id": "stmt-concept-002",
+        "kind": "concept",
+        "text": "The Collector should run close to workloads so that local telemetry buffering continues during short network interruptions.",
+        "audience": [
+          "customer",
+          "solutions-engineer"
+        ],
+        "citations": [
+          "cite-collector-architecture"
+        ]
+      },
+      {
+        "statement_id": "stmt-install-001",
+        "kind": "instruction",
+        "text": "For Kubernetes, install TelemetryHub Collector with the Helm chart named telemetryhub-collector.",
+        "applies_when": {
+          "environment": [
+            "kubernetes"
+          ],
+          "install_method": [
+            "helm"
+          ]
+        },
+        "audience": [
+          "customer"
+        ],
+        "citations": [
+          "cite-install-guide"
+        ]
+      },
+      {
+        "statement_id": "stmt-install-002",
+        "kind": "instruction",
+        "text": "For Linux hosts, install the Collector package and configure the service with /etc/telemetryhub/collector.yaml.",
+        "applies_when": {
+          "environment": [
+            "linux-host"
+          ]
+        },
+        "audience": [
+          "customer"
+        ],
+        "citations": [
+          "cite-install-guide"
+        ]
+      },
+      {
+        "statement_id": "stmt-config-001",
+        "kind": "normative",
+        "text": "Every Collector deployment MUST define an api_key_secret and ingest_endpoint before telemetry export is enabled.",
+        "applies_when": {
+          "product": [
+            "telemetryhub-collector"
+          ]
+        },
+        "audience": [
+          "customer",
+          "support-engineer"
+        ],
+        "citations": [
+          "cite-config-reference"
+        ]
+      },
+      {
+        "statement_id": "stmt-config-002",
+        "kind": "instruction",
+        "text": "Set resource_attributes.service.namespace when multiple teams send telemetry to the same TelemetryHub workspace.",
+        "applies_when": {
+          "multi_team_workspace": true
+        },
+        "audience": [
+          "customer"
+        ],
+        "citations": [
+          "cite-config-reference"
+        ]
+      },
+      {
+        "statement_id": "stmt-config-003",
+        "kind": "instruction",
+        "text": "Enable batch.compression when outbound bandwidth is constrained or when the Collector exports through a metered network link.",
+        "applies_when": {
+          "network": [
+            "metered",
+            "low-bandwidth"
+          ]
+        },
+        "audience": [
+          "customer",
+          "solutions-engineer"
+        ],
+        "citations": [
+          "cite-config-reference"
+        ]
+      },
+      {
+        "statement_id": "stmt-config-004",
+        "kind": "normative",
+        "text": "The Collector SHOULD use memory_limiter.limit_mib set to no more than 75 percent of the container memory limit.",
+        "applies_when": {
+          "environment": [
+            "kubernetes",
+            "container"
+          ]
+        },
+        "audience": [
+          "customer",
+          "support-engineer"
+        ],
+        "citations": [
+          "cite-kubernetes-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-support-001",
+        "kind": "support_case",
+        "text": "Customer reports that spans disappear every few minutes after enabling the memory limiter in Kubernetes.",
+        "symptoms": [
+          "missing spans",
+          "periodic drops",
+          "memory limiter logs",
+          "kubernetes"
+        ],
+        "likely_causes": [
+          "memory_limiter.limit_mib is too close to the container limit",
+          "batch size is too large for available memory",
+          "queue.max_items exceeds available memory"
+        ],
+        "audience": [
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-support-case-4821",
+          "cite-kubernetes-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-support-002",
+        "kind": "support_case",
+        "text": "Customer reports HTTP 407 responses when the Collector exports through a corporate proxy.",
+        "symptoms": [
+          "http 407",
+          "proxy authentication required",
+          "export failed"
+        ],
+        "likely_causes": [
+          "proxy_url is missing credentials",
+          "NO_PROXY does not include the Kubernetes API host",
+          "proxy strips CONNECT headers"
+        ],
+        "audience": [
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-support-case-5109",
+          "cite-proxy-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-support-003",
+        "kind": "support_case",
+        "text": "Customer reports TLS handshake failures only on older Red Hat Enterprise Linux 8 hosts.",
+        "symptoms": [
+          "tls handshake failure",
+          "x509 unknown authority",
+          "rhel 8"
+        ],
+        "likely_causes": [
+          "system trust store is missing the corporate root CA",
+          "FIPS mode rejects a legacy proxy certificate",
+          "collector service was not restarted after CA bundle update"
+        ],
+        "audience": [
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-support-case-5337",
+          "cite-tls-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-trouble-001",
+        "kind": "troubleshooting",
+        "text": "When spans are missing in Kubernetes and memory limiter log entries appear, reduce memory_limiter.limit_mib to 65 percent of the container limit, reduce batch.send_batch_size to 512, and check queue utilization before restarting the Collector.",
+        "applies_when": {
+          "environment": [
+            "kubernetes"
+          ],
+          "symptom": [
+            "missing spans",
+            "memory limiter logs"
+          ]
+        },
+        "audience": [
+          "customer",
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-kubernetes-runbook",
+          "cite-support-case-4821"
+        ]
+      },
+      {
+        "statement_id": "stmt-trouble-002",
+        "kind": "troubleshooting",
+        "text": "When exports fail with HTTP 407, configure proxy_url with the required proxy credentials and set no_proxy to include localhost, 127.0.0.1, the Kubernetes API host, and the cluster service domain.",
+        "applies_when": {
+          "symptom": [
+            "http 407",
+            "proxy authentication required"
+          ]
+        },
+        "audience": [
+          "customer",
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-proxy-runbook",
+          "cite-support-case-5109"
+        ]
+      },
+      {
+        "statement_id": "stmt-trouble-003",
+        "kind": "troubleshooting",
+        "text": "When TLS fails on RHEL 8, install the corporate root CA into /etc/pki/ca-trust/source/anchors, run update-ca-trust, verify FIPS-compatible proxy certificates, and restart telemetryhub-collector.",
+        "applies_when": {
+          "environment": [
+            "rhel-8"
+          ],
+          "symptom": [
+            "tls handshake failure",
+            "x509 unknown authority"
+          ]
+        },
+        "audience": [
+          "customer",
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-tls-runbook",
+          "cite-support-case-5337"
+        ]
+      },
+      {
+        "statement_id": "stmt-env-001",
+        "kind": "environment",
+        "text": "In air-gapped environments, mirror the Collector image, Helm chart, and CA bundle into the private registry before installation.",
+        "applies_when": {
+          "environment": [
+            "air-gapped",
+            "private-registry"
+          ]
+        },
+        "audience": [
+          "customer",
+          "solutions-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-airgap-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-env-002",
+        "kind": "environment",
+        "text": "In Amazon EKS with IRSA, bind the Collector service account to the IAM role only when exporting AWS resource metadata.",
+        "applies_when": {
+          "environment": [
+            "eks"
+          ],
+          "feature": [
+            "aws-resource-metadata"
+          ]
+        },
+        "audience": [
+          "solutions-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-cloud-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-env-003",
+        "kind": "environment",
+        "text": "In OpenShift, run the Collector under the restricted-v2 security context constraint and avoid hostPath volumes unless support explicitly approves a node-level diagnostic collection.",
+        "applies_when": {
+          "environment": [
+            "openshift"
+          ]
+        },
+        "audience": [
+          "customer",
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-openshift-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-env-004",
+        "kind": "environment",
+        "text": "When the Collector runs behind a TLS-inspecting proxy, configure the corporate root CA and do not disable certificate verification except in a temporary support-approved diagnostic session.",
+        "applies_when": {
+          "environment": [
+            "corporate-proxy"
+          ],
+          "security": [
+            "tls-inspection"
+          ]
+        },
+        "audience": [
+          "customer",
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-proxy-runbook",
+          "cite-tls-runbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-ref-001",
+        "kind": "reference",
+        "text": "collector.export.timeout defaults to 30 seconds and may be increased to 90 seconds for high-latency satellite links.",
+        "applies_when": {
+          "network": [
+            "high-latency",
+            "satellite"
+          ]
+        },
+        "audience": [
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-config-reference"
+        ]
+      },
+      {
+        "statement_id": "stmt-ref-002",
+        "kind": "reference",
+        "text": "queue.max_items defaults to 2048; values above 8192 require a memory sizing review.",
+        "audience": [
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-config-reference"
+        ]
+      },
+      {
+        "statement_id": "stmt-ref-003",
+        "kind": "reference",
+        "text": "proxy_url supports http, https, and socks5 schemes; socks5 requires Collector version 2.4.0 or later.",
+        "applies_when": {
+          "configuration_field": [
+            "proxy_url"
+          ]
+        },
+        "audience": [
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-config-reference"
+        ]
+      },
+      {
+        "statement_id": "stmt-ref-004",
+        "kind": "reference",
+        "text": "The diagnostic bundle includes collector.yaml with secret values redacted, recent Collector logs, queue statistics, memory limiter statistics, and exporter error counts.",
+        "audience": [
+          "support-engineer",
+          "ai-agent"
+        ],
+        "citations": [
+          "cite-diagnostics-reference"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "entity_id": "ent-collector",
+        "type": "product",
+        "name": "TelemetryHub Collector"
+      },
+      {
+        "entity_id": "ent-kubernetes",
+        "type": "environment",
+        "name": "Kubernetes"
+      },
+      {
+        "entity_id": "ent-rhel8",
+        "type": "environment",
+        "name": "Red Hat Enterprise Linux 8"
+      },
+      {
+        "entity_id": "ent-proxy",
+        "type": "network_component",
+        "name": "Corporate Proxy"
+      }
+    ],
+    "relationships": [
+      {
+        "relationship_id": "rel-memory-support-to-fix",
+        "from": "stmt-support-001",
+        "to": "stmt-trouble-001",
+        "type": "resolved_by"
+      },
+      {
+        "relationship_id": "rel-proxy-support-to-fix",
+        "from": "stmt-support-002",
+        "to": "stmt-trouble-002",
+        "type": "resolved_by"
+      },
+      {
+        "relationship_id": "rel-tls-support-to-fix",
+        "from": "stmt-support-003",
+        "to": "stmt-trouble-003",
+        "type": "resolved_by"
+      },
+      {
+        "relationship_id": "rel-proxy-tls-security",
+        "from": "stmt-env-004",
+        "to": "stmt-trouble-003",
+        "type": "related_troubleshooting"
+      }
+    ],
+    "citations": [
+      {
+        "citation_id": "cite-collector-architecture",
+        "title": "TelemetryHub Collector Architecture Notes",
+        "locator": "Architecture review 2026-05",
+        "authority": "internal-architecture"
+      },
+      {
+        "citation_id": "cite-install-guide",
+        "title": "TelemetryHub Collector Installation Guide",
+        "locator": "Public docs draft",
+        "authority": "public-documentation"
+      },
+      {
+        "citation_id": "cite-config-reference",
+        "title": "TelemetryHub Collector Configuration Reference",
+        "locator": "Collector v2.4",
+        "authority": "internal-reference"
+      },
+      {
+        "citation_id": "cite-kubernetes-runbook",
+        "title": "Kubernetes Collector Support Runbook",
+        "locator": "Memory limiter and queue sizing",
+        "authority": "support-runbook"
+      },
+      {
+        "citation_id": "cite-proxy-runbook",
+        "title": "Proxy and Firewall Support Runbook",
+        "locator": "Proxy authentication",
+        "authority": "support-runbook"
+      },
+      {
+        "citation_id": "cite-tls-runbook",
+        "title": "TLS and Certificate Support Runbook",
+        "locator": "Enterprise Linux trust stores",
+        "authority": "support-runbook"
+      },
+      {
+        "citation_id": "cite-airgap-runbook",
+        "title": "Air-Gapped Installation Runbook",
+        "locator": "Private registry workflow",
+        "authority": "solutions-runbook"
+      },
+      {
+        "citation_id": "cite-cloud-runbook",
+        "title": "Cloud Environment Runbook",
+        "locator": "EKS and IRSA",
+        "authority": "solutions-runbook"
+      },
+      {
+        "citation_id": "cite-openshift-runbook",
+        "title": "OpenShift Deployment Runbook",
+        "locator": "Security context constraints",
+        "authority": "solutions-runbook"
+      },
+      {
+        "citation_id": "cite-diagnostics-reference",
+        "title": "TelemetryHub Diagnostic Bundle Reference",
+        "locator": "Bundle contents",
+        "authority": "support-reference"
+      },
+      {
+        "citation_id": "cite-support-case-4821",
+        "title": "Support Case 4821",
+        "locator": "Missing spans with memory limiter",
+        "authority": "customer-support-case"
+      },
+      {
+        "citation_id": "cite-support-case-5109",
+        "title": "Support Case 5109",
+        "locator": "Proxy authentication failures",
+        "authority": "customer-support-case"
+      },
+      {
+        "citation_id": "cite-support-case-5337",
+        "title": "Support Case 5337",
+        "locator": "RHEL 8 TLS handshake failures",
+        "authority": "customer-support-case"
+      }
+    ]
+  },
+  "renderings": [
+    {
+      "rendering_id": "dita-telemetryhub-collector",
+      "media_type": "application/dita+xml",
+      "href": "generated/dita/telemetryhub-collector.ditamap",
+      "audience": "human",
+      "selection_rule": "sections where human_render is true"
+    }
+  ],
+  "signature": {
+    "format": "demo-hash",
+    "kid": "demo-key-1",
+    "alg": "sha256",
+    "hash": "sha256:demo-placeholder",
+    "value": "demo-only-no-real-signature"
+  }
+}

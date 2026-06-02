@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="telemetryhub-collector-sec-product-overview">
+  <title>What the Collector Does</title>
+  <body>
+    <p>TelemetryHub Collector receives OpenTelemetry traces, metrics, and logs, enriches them with deployment metadata, and exports them to the TelemetryHub ingest API.</p>
+    <p>The Collector should run close to workloads so that local telemetry buffering continues during short network interruptions.</p>
+  </body>
+</topic>

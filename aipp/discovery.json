@@ -7,12 +7,23 @@
   ],
   "schemas": [
     {
+      "type": "product.knowledge",
+      "schema": "https://example.local/schemas/product-knowledge-v1.json",
+      "profile": "https://example.local/aipp/profiles/product-knowledge-v1"
+    },
+    {
       "type": "policy.document",
       "schema": "https://example.local/schemas/policy-document-v1.json",
       "profile": "https://example.local/aipp/profiles/policy-document-v1"
     }
   ],
   "collections": [
+    {
+      "name": "product-knowledge",
+      "types": [
+        "product.knowledge"
+      ]
+    },
     {
       "name": "employee-policies",
       "types": [

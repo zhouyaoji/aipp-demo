@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight validation for the demo AIPP object."""
+"""Lightweight validation for the demo AIPP source objects."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OBJECT_PATH = ROOT / "aipp" / "objects" / "travel-expense-policy.json"
-STATE_PATH = ROOT / "aipp" / "state" / "travel-expense-policy.state.json"
+OBJECTS_DIR = ROOT / "aipp" / "objects"
+STATE_DIR = ROOT / "aipp" / "state"
 
 
 REQUIRED_OBJECT_FIELDS = {
@@ -26,26 +26,48 @@ REQUIRED_OBJECT_FIELDS = {
     "signature",
 }
 
+SUPPORTED_STATEMENT_KINDS = {
+    "concept",
+    "environment",
+    "example",
+    "explanatory",
+    "instruction",
+    "normative",
+    "reference",
+    "support_case",
+    "troubleshooting",
+}
+
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def validate() -> list[str]:
+def load_state_records() -> list[dict]:
+    return [load_json(path) for path in sorted(STATE_DIR.glob("*.state.json"))]
+
+
+def matching_state(obj: dict, states: list[dict]) -> dict | None:
+    for state in states:
+        if state.get("object_id") == obj.get("object_id") and state.get("version") == obj.get("version"):
+            return state
+    return None
+
+
+def validate_object(path: Path, states: list[dict]) -> list[str]:
     errors: list[str] = []
-    obj = load_json(OBJECT_PATH)
-    state = load_json(STATE_PATH)
+    obj = load_json(path)
+    label = path.name
 
     missing = sorted(REQUIRED_OBJECT_FIELDS - set(obj))
     if missing:
-        errors.append(f"Missing required object fields: {', '.join(missing)}")
+        errors.append(f"{label}: missing required object fields: {', '.join(missing)}")
 
-    if state.get("object_id") != obj.get("object_id"):
-        errors.append("State record object_id does not match canonical object.")
-    if state.get("version") != obj.get("version"):
-        errors.append("State record version does not match canonical object.")
-    if state.get("current_state") != "approved":
-        errors.append("Demo agent expects the current object version to be approved.")
+    state = matching_state(obj, states)
+    if not state:
+        errors.append(f"{label}: no matching state record for object_id and version.")
+    elif state.get("current_state") != "approved":
+        errors.append(f"{label}: demo agent expects current_state to be approved.")
 
     content = obj.get("content", {})
     statement_ids = {
@@ -63,18 +85,31 @@ def validate() -> list[str]:
         for statement_id in section.get("statement_ids", []):
             if statement_id not in statement_ids:
                 errors.append(
-                    f"Section {section.get('section_id')} references unknown statement {statement_id}."
+                    f"{label}: section {section.get('section_id')} references unknown statement {statement_id}."
                 )
 
     for statement in content.get("statements", []):
-        if statement.get("kind") not in {"normative", "explanatory", "example"}:
-            errors.append(f"{statement.get('statement_id')} has an unsupported kind.")
+        statement_id = statement.get("statement_id", "<missing>")
+        if statement.get("kind") not in SUPPORTED_STATEMENT_KINDS:
+            errors.append(f"{label}: {statement_id} has an unsupported kind.")
+        if not statement.get("text"):
+            errors.append(f"{label}: {statement_id} is missing text.")
         for citation_id in statement.get("citations", []):
             if citation_id not in citation_ids:
-                errors.append(
-                    f"{statement.get('statement_id')} references unknown citation {citation_id}."
-                )
+                errors.append(f"{label}: {statement_id} references unknown citation {citation_id}.")
 
+    return errors
+
+
+def validate() -> list[str]:
+    states = load_state_records()
+    errors: list[str] = []
+    object_paths = sorted(OBJECTS_DIR.glob("*.json"))
+    if not object_paths:
+        return ["No AIPP object files found."]
+
+    for path in object_paths:
+        errors.extend(validate_object(path, states))
     return errors
 
 

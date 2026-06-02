@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="telemetryhub-collector-sec-common-configuration">
+  <title>Common Configuration</title>
+  <body>
+    <note type="note">Set resource_attributes.service.namespace when multiple teams send telemetry to the same TelemetryHub workspace.</note>
+    <note type="note">Enable batch.compression when outbound bandwidth is constrained or when the Collector exports through a metered network link.</note>
+    <note type="important">The Collector SHOULD use memory_limiter.limit_mib set to no more than 75 percent of the container memory limit.</note>
+  </body>
+</topic>

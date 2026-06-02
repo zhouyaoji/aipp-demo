@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map>
+  <title>TelemetryHub Collector Knowledge Source</title>
+  <topicref href="telemetryhub-collector-sec-product-overview.dita" />
+  <topicref href="telemetryhub-collector-sec-basic-install.dita" />
+  <topicref href="telemetryhub-collector-sec-common-configuration.dita" />
+</map>
