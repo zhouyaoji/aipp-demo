@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="sec-submission">
+  <title>Submitting Expenses</title>
+  <body>
+    <note type="important">Employees MUST submit travel expense reports within 30 calendar days after trip completion.</note>
+    <note type="important">Expense reports submitted after 30 calendar days REQUIRE manager approval and finance approval before reimbursement.</note>
+    <note type="important">Employees MUST attach itemized receipts for any single expense of 75 USD or more.</note>
+  </body>
+</topic>

@@ -1,0 +1,32 @@
+{
+  "feed_id": "urn:org:demo-co:aipp:feed:employee-policies",
+  "publisher_id": "urn:org:demo-co",
+  "events": [
+    {
+      "sequence": 1001,
+      "event_id": "evt-1001",
+      "event_type": "object.created",
+      "object_id": "urn:org:demo-co:policy:travel-expense",
+      "version": "2026-05-20T17:15:00Z",
+      "occurred_at": "2026-05-20T17:15:00Z"
+    },
+    {
+      "sequence": 1002,
+      "event_id": "evt-1002",
+      "event_type": "object.approved",
+      "object_id": "urn:org:demo-co:policy:travel-expense",
+      "version": "2026-05-20T17:15:00Z",
+      "occurred_at": "2026-05-22T09:30:00Z",
+      "approved_by": "urn:org:demo-co:group:policy-review-board"
+    },
+    {
+      "sequence": 1003,
+      "event_id": "evt-1003",
+      "event_type": "rendering.generated",
+      "object_id": "urn:org:demo-co:policy:travel-expense",
+      "version": "2026-05-20T17:15:00Z",
+      "occurred_at": "2026-05-22T09:31:00Z",
+      "rendering_id": "dita-travel-expense-policy"
+    }
+  ]
+}

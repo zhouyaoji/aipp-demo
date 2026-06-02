@@ -1,0 +1,453 @@
+{
+  "object_id": "urn:org:demo-co:policy:travel-expense",
+  "version": "2026-05-20T17:15:00Z",
+  "type": "policy.document",
+  "title": "Travel Expense Policy",
+  "publisher": {
+    "publisher_id": "urn:org:demo-co",
+    "name": "DemoCo"
+  },
+  "profile": "https://example.local/aipp/profiles/policy-document-v1",
+  "approval": {
+    "state_at_publication": "approved",
+    "approved_at": "2026-05-22T09:30:00Z",
+    "approved_by": "urn:org:demo-co:group:policy-review-board"
+  },
+  "provenance": {
+    "created_at": "2026-05-10T14:00:00Z",
+    "created_by": "urn:org:demo-co:user:policy-author-17",
+    "source_system": "demo-policy-authoring-system"
+  },
+  "effective": {
+    "from": "2026-06-01T00:00:00Z"
+  },
+  "taxonomy": {
+    "domain": "employee-policy",
+    "topics": [
+      "travel",
+      "expenses",
+      "reimbursement"
+    ],
+    "audiences": [
+      "employee",
+      "manager",
+      "finance"
+    ]
+  },
+  "content": {
+    "sections": [
+      {
+        "section_id": "sec-purpose",
+        "title": "Purpose",
+        "human_render": true,
+        "statement_ids": [
+          "stmt-purpose-001"
+        ]
+      },
+      {
+        "section_id": "sec-submission",
+        "title": "Submitting Expenses",
+        "human_render": true,
+        "statement_ids": [
+          "stmt-submit-001",
+          "stmt-submit-002",
+          "stmt-submit-003"
+        ]
+      },
+      {
+        "section_id": "sec-airfare",
+        "title": "Airfare",
+        "human_render": true,
+        "statement_ids": [
+          "stmt-air-001",
+          "stmt-air-002",
+          "stmt-air-003",
+          "stmt-air-004"
+        ]
+      },
+      {
+        "section_id": "sec-lodging",
+        "title": "Lodging",
+        "human_render": true,
+        "statement_ids": [
+          "stmt-hotel-001",
+          "stmt-hotel-002",
+          "stmt-hotel-003"
+        ]
+      },
+      {
+        "section_id": "sec-edge-cases",
+        "title": "Detailed Edge Cases",
+        "human_render": false,
+        "statement_ids": [
+          "stmt-edge-001",
+          "stmt-edge-002",
+          "stmt-edge-003",
+          "stmt-edge-004"
+        ]
+      }
+    ],
+    "statements": [
+      {
+        "statement_id": "stmt-purpose-001",
+        "kind": "explanatory",
+        "text": "This policy explains which business travel expenses DemoCo reimburses and which evidence employees must provide.",
+        "audience": [
+          "employee",
+          "manager"
+        ],
+        "citations": [
+          "cite-finance-handbook"
+        ],
+        "review": {
+          "reviewed_by": "urn:org:demo-co:group:finance-policy",
+          "reviewed_at": "2026-05-21T12:00:00Z"
+        }
+      },
+      {
+        "statement_id": "stmt-submit-001",
+        "kind": "normative",
+        "text": "Employees MUST submit travel expense reports within 30 calendar days after trip completion.",
+        "applies_when": {
+          "employee_type": [
+            "full_time",
+            "part_time"
+          ],
+          "trip_type": [
+            "business"
+          ]
+        },
+        "audience": [
+          "employee"
+        ],
+        "citations": [
+          "cite-finance-handbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-submit-002",
+        "kind": "normative",
+        "text": "Expense reports submitted after 30 calendar days REQUIRE manager approval and finance approval before reimbursement.",
+        "applies_when": {
+          "days_after_trip_completion": {
+            "greater_than": 30
+          }
+        },
+        "audience": [
+          "employee",
+          "manager",
+          "finance"
+        ],
+        "citations": [
+          "cite-finance-handbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-submit-003",
+        "kind": "normative",
+        "text": "Employees MUST attach itemized receipts for any single expense of 75 USD or more.",
+        "applies_when": {
+          "expense_amount_usd": {
+            "greater_than_or_equal": 75
+          }
+        },
+        "audience": [
+          "employee",
+          "finance"
+        ],
+        "citations": [
+          "cite-irs-pub-463"
+        ]
+      },
+      {
+        "statement_id": "stmt-air-001",
+        "kind": "normative",
+        "text": "Employees SHOULD book economy class airfare for domestic flights.",
+        "applies_when": {
+          "travel_mode": [
+            "air"
+          ],
+          "route": [
+            "domestic"
+          ]
+        },
+        "audience": [
+          "employee"
+        ],
+        "citations": [
+          "cite-finance-handbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-air-002",
+        "kind": "normative",
+        "text": "Employees MAY book premium economy for a single flight segment scheduled longer than 6 hours.",
+        "applies_when": {
+          "travel_mode": [
+            "air"
+          ],
+          "scheduled_segment_hours": {
+            "greater_than": 6
+          }
+        },
+        "audience": [
+          "employee",
+          "manager"
+        ],
+        "citations": [
+          "cite-finance-handbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-air-003",
+        "kind": "normative",
+        "text": "Employees MUST NOT book first class airfare unless the legal department approves the booking as a disability accommodation.",
+        "applies_when": {
+          "travel_mode": [
+            "air"
+          ],
+          "fare_class": [
+            "first"
+          ]
+        },
+        "audience": [
+          "employee",
+          "manager",
+          "legal"
+        ],
+        "citations": [
+          "cite-accessibility-policy"
+        ],
+        "exception": {
+          "allowed_when": "Legal department approval exists for a disability accommodation."
+        }
+      },
+      {
+        "statement_id": "stmt-air-004",
+        "kind": "explanatory",
+        "text": "A long overnight flight alone does not make first class reimbursable; use the premium economy rule unless an accommodation exception applies.",
+        "applies_when": {
+          "travel_mode": [
+            "air"
+          ],
+          "flight_timing": [
+            "overnight"
+          ]
+        },
+        "audience": [
+          "employee"
+        ],
+        "citations": [
+          "cite-accessibility-policy"
+        ]
+      },
+      {
+        "statement_id": "stmt-hotel-001",
+        "kind": "normative",
+        "text": "Employees SHOULD book lodging at or below the published city lodging limit.",
+        "applies_when": {
+          "expense_type": [
+            "lodging"
+          ]
+        },
+        "audience": [
+          "employee"
+        ],
+        "citations": [
+          "cite-city-rate-table"
+        ]
+      },
+      {
+        "statement_id": "stmt-hotel-002",
+        "kind": "normative",
+        "text": "Managers MAY approve lodging up to 25 percent above the city lodging limit when the employee attends an official conference at the same hotel.",
+        "applies_when": {
+          "expense_type": [
+            "lodging"
+          ],
+          "conference_hotel": true,
+          "over_city_limit_percent": {
+            "less_than_or_equal": 25
+          }
+        },
+        "audience": [
+          "employee",
+          "manager"
+        ],
+        "citations": [
+          "cite-city-rate-table",
+          "cite-finance-handbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-hotel-003",
+        "kind": "normative",
+        "text": "Finance approval is REQUIRED before reimbursement when lodging exceeds the city lodging limit by more than 25 percent.",
+        "applies_when": {
+          "expense_type": [
+            "lodging"
+          ],
+          "over_city_limit_percent": {
+            "greater_than": 25
+          }
+        },
+        "audience": [
+          "employee",
+          "manager",
+          "finance"
+        ],
+        "citations": [
+          "cite-city-rate-table"
+        ]
+      },
+      {
+        "statement_id": "stmt-edge-001",
+        "kind": "normative",
+        "text": "When an employee combines business travel with personal travel, DemoCo reimburses only the lowest reasonable cost of the business-only itinerary.",
+        "applies_when": {
+          "mixed_personal_business_travel": true
+        },
+        "audience": [
+          "employee",
+          "finance"
+        ],
+        "citations": [
+          "cite-finance-handbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-edge-002",
+        "kind": "normative",
+        "text": "When an airline cancels a flight and no economy seat is available within 24 hours, a manager MAY approve premium economy or business class rebooking.",
+        "applies_when": {
+          "travel_mode": [
+            "air"
+          ],
+          "airline_cancellation": true,
+          "economy_available_within_hours": {
+            "equals": 0
+          }
+        },
+        "audience": [
+          "employee",
+          "manager"
+        ],
+        "citations": [
+          "cite-disruption-playbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-edge-003",
+        "kind": "normative",
+        "text": "Employees MUST convert foreign-currency expenses using the exchange rate supplied by the expense system on the transaction date.",
+        "applies_when": {
+          "currency": [
+            "non_usd"
+          ]
+        },
+        "audience": [
+          "employee",
+          "finance"
+        ],
+        "citations": [
+          "cite-finance-handbook"
+        ]
+      },
+      {
+        "statement_id": "stmt-edge-004",
+        "kind": "explanatory",
+        "text": "The generated human quick-start omits some edge cases; AI retrieval should inspect this canonical source when answering detailed travel-policy questions.",
+        "audience": [
+          "ai-agent",
+          "documentation-team"
+        ],
+        "citations": []
+      }
+    ],
+    "entities": [
+      {
+        "entity_id": "ent-finance",
+        "type": "organization_unit",
+        "name": "Finance"
+      },
+      {
+        "entity_id": "ent-legal",
+        "type": "organization_unit",
+        "name": "Legal Department"
+      },
+      {
+        "entity_id": "ent-manager",
+        "type": "role",
+        "name": "Manager"
+      }
+    ],
+    "relationships": [
+      {
+        "relationship_id": "rel-air-first-class",
+        "from": "stmt-air-003",
+        "to": "stmt-air-004",
+        "type": "clarified_by"
+      },
+      {
+        "relationship_id": "rel-hotel-exception",
+        "from": "stmt-hotel-001",
+        "to": "stmt-hotel-002",
+        "type": "has_exception"
+      },
+      {
+        "relationship_id": "rel-hotel-finance",
+        "from": "stmt-hotel-002",
+        "to": "stmt-hotel-003",
+        "type": "threshold_escalates_to"
+      }
+    ],
+    "citations": [
+      {
+        "citation_id": "cite-finance-handbook",
+        "title": "DemoCo Finance Handbook",
+        "locator": "Chapter 8, Travel and Reimbursement",
+        "authority": "internal-policy"
+      },
+      {
+        "citation_id": "cite-irs-pub-463",
+        "title": "IRS Publication 463",
+        "locator": "Travel, Gift, and Car Expenses",
+        "authority": "external-guidance"
+      },
+      {
+        "citation_id": "cite-accessibility-policy",
+        "title": "DemoCo Accessibility Accommodation Policy",
+        "locator": "Travel accommodations",
+        "authority": "internal-policy"
+      },
+      {
+        "citation_id": "cite-city-rate-table",
+        "title": "DemoCo City Lodging Rate Table",
+        "locator": "Current fiscal year",
+        "authority": "internal-rate-table"
+      },
+      {
+        "citation_id": "cite-disruption-playbook",
+        "title": "Travel Disruption Playbook",
+        "locator": "Airline cancellation handling",
+        "authority": "internal-guidance"
+      }
+    ]
+  },
+  "renderings": [
+    {
+      "rendering_id": "dita-travel-expense-policy",
+      "media_type": "application/dita+xml",
+      "href": "generated/dita/travel-expense-policy.ditamap",
+      "audience": "human",
+      "selection_rule": "sections where human_render is true"
+    }
+  ],
+  "signature": {
+    "format": "demo-hash",
+    "kid": "demo-key-1",
+    "alg": "sha256",
+    "hash": "sha256:demo-placeholder",
+    "value": "demo-only-no-real-signature"
+  }
+}

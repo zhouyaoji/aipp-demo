@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="sec-lodging">
+  <title>Lodging</title>
+  <body>
+    <note type="important">Employees SHOULD book lodging at or below the published city lodging limit.</note>
+    <note type="important">Managers MAY approve lodging up to 25 percent above the city lodging limit when the employee attends an official conference at the same hotel.</note>
+    <note type="important">Finance approval is REQUIRED before reimbursement when lodging exceeds the city lodging limit by more than 25 percent.</note>
+  </body>
+</topic>

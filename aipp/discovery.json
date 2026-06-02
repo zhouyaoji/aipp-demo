@@ -1,0 +1,57 @@
+{
+  "protocol": "aipp/0.1",
+  "publisher_id": "urn:org:demo-co",
+  "publisher_name": "DemoCo",
+  "profiles": [
+    "https://example.local/aipp/profiles/policy-document-v1"
+  ],
+  "schemas": [
+    {
+      "type": "policy.document",
+      "schema": "https://example.local/schemas/policy-document-v1.json",
+      "profile": "https://example.local/aipp/profiles/policy-document-v1"
+    }
+  ],
+  "collections": [
+    {
+      "name": "employee-policies",
+      "types": [
+        "policy.document"
+      ]
+    }
+  ],
+  "endpoints": {
+    "objects": "file://aipp/objects",
+    "state": "file://aipp/state",
+    "feed": "file://aipp/feed.json",
+    "collections": "file://aipp/collections"
+  },
+  "media_types": [
+    "application/aipp.object+json",
+    "application/aipp.feed+json",
+    "application/aipp.state+json"
+  ],
+  "canonicalization": {
+    "json": "jcs"
+  },
+  "signatures": [
+    {
+      "format": "demo-hash",
+      "alg": "sha256"
+    }
+  ],
+  "keys": [
+    {
+      "kid": "demo-key-1",
+      "alg": "sha256",
+      "public_key": "demo-only-no-real-signature"
+    }
+  ],
+  "feed": {
+    "ordering": "global",
+    "retention_days": 365
+  },
+  "auth": {
+    "required": false
+  }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="sec-airfare">
+  <title>Airfare</title>
+  <body>
+    <note type="important">Employees SHOULD book economy class airfare for domestic flights.</note>
+    <note type="important">Employees MAY book premium economy for a single flight segment scheduled longer than 6 hours.</note>
+    <note type="important">Employees MUST NOT book first class airfare unless the legal department approves the booking as a disability accommodation.</note>
+    <p>A long overnight flight alone does not make first class reimbursable; use the premium economy rule unless an accommodation exception applies.</p>
+  </body>
+</topic>

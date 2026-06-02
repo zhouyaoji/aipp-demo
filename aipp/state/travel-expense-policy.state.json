@@ -1,0 +1,10 @@
+{
+  "object_id": "urn:org:demo-co:policy:travel-expense",
+  "version": "2026-05-20T17:15:00Z",
+  "current_state": "approved",
+  "state_sequence": 1002,
+  "updated_at": "2026-05-22T09:30:00Z",
+  "effective": {
+    "from": "2026-06-01T00:00:00Z"
+  }
+}
