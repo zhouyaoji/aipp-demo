@@ -1,0 +1,11 @@
+{
+  "target_object": "urn:org:demo-co:product:telemetryhub-collector",
+  "proposal_directory": "proposals",
+  "sources": [
+    {
+      "name": "Collector author notes",
+      "type": "file",
+      "path": "collection-samples/collector-notes.md"
+    }
+  ]
+}

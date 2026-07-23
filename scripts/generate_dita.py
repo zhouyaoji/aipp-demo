@@ -3,25 +3,12 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from xml.etree.ElementTree import Element, ElementTree, SubElement, indent
 
+from aipp_common import ROOT, human_sections, load_objects, object_slug, statements_by_id
 
-ROOT = Path(__file__).resolve().parents[1]
-OBJECTS_DIR = ROOT / "aipp" / "objects"
 OUTPUT_DIR = ROOT / "generated" / "dita"
-
-
-def load_objects() -> list[dict]:
-    return [
-        json.loads(path.read_text(encoding="utf-8"))
-        for path in sorted(OBJECTS_DIR.glob("*.json"))
-    ]
-
-
-def safe_id(value: str) -> str:
-    return "".join(ch if ch.isalnum() else "-" for ch in value.lower()).strip("-")
 
 
 def write_xml(path: Path, root: Element, doctype: str) -> None:
@@ -35,12 +22,8 @@ def write_xml(path: Path, root: Element, doctype: str) -> None:
         handle.write(b"\n")
 
 
-def topic_prefix(obj: dict) -> str:
-    return safe_id(obj["title"]).replace("-knowledge-source", "")
-
-
 def build_topic(obj: dict, section: dict, statements_by_id: dict[str, dict]) -> str:
-    topic_id = f"{topic_prefix(obj)}-{safe_id(section['section_id'])}"
+    topic_id = f"{object_slug(obj)}-{section['section_id']}"
     topic = Element("topic", id=topic_id)
     title = SubElement(topic, "title")
     title.text = section["title"]
@@ -67,7 +50,7 @@ def build_topic(obj: dict, section: dict, statements_by_id: dict[str, dict]) -> 
 
 
 def build_map(obj: dict, topic_files: list[str]) -> str:
-    filename = f"{topic_prefix(obj)}.ditamap"
+    filename = f"{object_slug(obj)}.ditamap"
     ditamap = Element("map")
     title = SubElement(ditamap, "title")
     title.text = obj["title"]
@@ -86,18 +69,13 @@ def main() -> int:
     generated_maps = 0
 
     for obj in load_objects():
-        statements_by_id = {
-            statement["statement_id"]: statement
-            for statement in obj["content"]["statements"]
-        }
-        human_sections = [
-            section for section in obj["content"]["sections"] if section.get("human_render")
-        ]
-        if not human_sections:
+        statement_index = statements_by_id(obj)
+        sections = human_sections(obj)
+        if not sections:
             continue
 
         topic_files = [
-            build_topic(obj, section, statements_by_id) for section in human_sections
+            build_topic(obj, section, statement_index) for section in sections
         ]
         build_map(obj, topic_files)
         generated_topics += len(topic_files)
